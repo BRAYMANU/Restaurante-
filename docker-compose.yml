@@ -1,0 +1,37 @@
+services:
+  tesiss-api:
+    build: .
+    container_name: tesiss-api-container
+    ports:
+      - 8080:8080
+    volumes:
+      - .:/app
+      - /app/target
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-db:5432/tesissdb
+      - SPRING_DATASOURCE_USERNAME=tesissuser
+      - SPRING_DATASOURCE_PASSWORD=tesisspassword
+    depends_on:
+      - postgres-db
+  
+  postgres-db:
+    image: postgres:15
+    environment:
+      - POSTGRES_PASSWORD=tesisspassword
+      - POSTGRES_USER=tesissuser
+      - POSTGRES_DB=tesissdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - tesiss_db_data:/var/lib/postgresql/data
+
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8082:8080
+
+volumes:
+  tesiss_db_data:
+
